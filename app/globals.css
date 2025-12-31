@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb-from: #666666;
+  --scrollbar-thumb-to: #CCCCCC;
+  --scrollbar-thumb-hover-from: #333333;
+  --scrollbar-thumb-hover-to: #999999;
 }
 
 @theme inline {
@@ -16,11 +21,83 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --scrollbar-track: #2d2d2d;
+    --scrollbar-thumb-from: #888888;
+    --scrollbar-thumb-to: #444444;
+    --scrollbar-thumb-hover-from: #AAAAAA;
+    --scrollbar-thumb-hover-to: #666666;
   }
+}
+
+/* If you're using JavaScript to toggle classes instead of prefers-color-scheme */
+body.dark-mode {
+  --background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1621 100%);
+  --foreground: #ffffff;
+  --scrollbar-track: #1a1f3a;
+  --scrollbar-thumb-from: #888888;
+  --scrollbar-thumb-to: #444444;
+  --scrollbar-thumb-hover-from: #AAAAAA;
+  --scrollbar-thumb-hover-to: #666666;
+}
+
+body.light-mode {
+  --background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #cbd5e1 100%);
+  --foreground: #1e293b;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb-from: #666666;
+  --scrollbar-thumb-to: #CCCCCC;
+  --scrollbar-thumb-hover-from: #333333;
+  --scrollbar-thumb-hover-to: #999999;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark/Light mode utility classes */
+.dark-mode .text-primary {
+  color: #ffffff;
+}
+
+.light-mode .text-primary {
+  color: #1e293b;
+}
+
+.dark-mode .text-secondary {
+  color: #9ca3af;
+}
+
+.light-mode .text-secondary {
+  color: #64748b;
+}
+
+/* Custom scrollbar using CSS variables */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--scrollbar-thumb-from), var(--scrollbar-thumb-to));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--scrollbar-thumb-hover-from), var(--scrollbar-thumb-hover-to));
 }
